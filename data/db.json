@@ -1,8 +1,12 @@
 {
   "trip": {
-    "dest": "",
+    "dest": "Goa",
     "days": 5,
-    "people": 2,
+    "people": [
+      "Alice",
+      "Bob",
+      "Charlie"
+    ],
     "budget": 30000,
     "cur": "₹"
   },
@@ -16,10 +20,40 @@
   },
   "expenses": [
     {
-      "id": 1797090768343,
+      "id": 1797099659577,
       "cat": "Stay",
-      "note": "125",
-      "amt": 654654
+      "note": "Hotel",
+      "amt": 15000,
+      "paidBy": "Alice"
+    },
+    {
+      "id": 1797099659591,
+      "cat": "Food",
+      "note": "Dinner",
+      "amt": 5000,
+      "paidBy": "Bob"
+    },
+    {
+      "id": 1797099805102,
+      "cat": "Stay",
+      "note": "Hotel",
+      "amt": 15000,
+      "paidBy": "Alice"
+    },
+    {
+      "id": 1797099805112,
+      "cat": "Food",
+      "note": "Dinner",
+      "amt": 5000,
+      "paidBy": "Bob"
+    },
+    {
+      "id": 1797099805171,
+      "cat": "Activities",
+      "note": "Tickets",
+      "amt": 2000,
+      "paidBy": "Charlie",
+      "date": "2024-02-12"
     }
   ]
 }

@@ -17,10 +17,12 @@
 ## API
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | /api/data | Get trip, plan and expenses |
+| GET | /api/data | Get trip, plan and expenses with balances |
 | PUT | /api/trip | Update trip details |
 | PUT | /api/plan | Update planned amount per category |
 | POST | /api/expenses | Add an expense |
+| PUT | /api/expenses/:id | Edit an expense |
 | DELETE | /api/expenses/:id | Delete an expense |
 | DELETE | /api/reset | Clear all data |
+| GET | /api/summary | Total spent, remaining, category totals and balances |
 | GET | /api/export | Download expenses as CSV |

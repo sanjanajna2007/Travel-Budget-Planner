@@ -20,7 +20,7 @@
     <div class="grid">
       <label>Destination <input id="dest" placeholder="Goa"></label>
       <label>Days <input id="days" type="number" min="1" value="5"></label>
-      <label>Travelers <input id="people" type="number" min="1" value="2"></label>
+      <label>Travelers <input id="people" type="text" placeholder="Alice, Bob, Charlie"></label>
       <label>Total budget <input id="budget" type="number" min="0" value="30000"></label>
       <label>Currency
         <select id="currency">
@@ -38,6 +38,7 @@
     <div class="stat" id="remainBox"><span>Remaining</span><strong id="sRemain"></strong></div>
     <div class="stat"><span>Per day</span><strong id="sDay"></strong></div>
     <div class="stat"><span>Per person</span><strong id="sPerson"></strong></div>
+    <div id="balances" class="stat" style="grid-column:1/-1;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);"></div>
     <div class="bar"><div id="bar"></div></div>
     <p id="msg" role="status"></p>
   </section>
@@ -45,12 +46,17 @@
   <section class="panel">
     <h2>Plan by category</h2>
     <div id="cats"></div>
+    <canvas id="catChart" width="400" height="150" style="display:block;margin:1rem auto;"></canvas>
   </section>
 
   <section class="panel">
     <h2>Log an expense</h2>
     <div class="grid">
       <label>Category <select id="eCat"></select></label>
+      <label>Who paid <select id="ePaidBy"></select></label>
+      <label>Date <input id="eDate" type="date"></label>
+      <label>Search <input id="expSearch" placeholder="Search expenses..."></label>
+      <div id="catFilters" style="margin:.5rem 0;display:flex;gap:.5rem;flex-wrap:wrap"></div>
       <label>What for <input id="eNote" placeholder="Train tickets"></label>
       <label>Amount <input id="eAmt" type="number" min="0"></label>
       <button id="addBtn" type="button">Add expense</button>
@@ -63,7 +69,14 @@
     <button id="csvBtn" type="button" class="ghost">Download CSV</button>
     <button id="resetBtn" type="button" class="ghost danger">Reset everything</button>
   </div>
+
+  <!-- Loading state -->
+  <div id="loading" style="text-align:center;padding:2rem;display:none">
+    <span style="border:2px solid var(--line);border-top:2px solid var(--sea);border-radius:50%;width:30px;height:30px;animation:spin 1s linear infinite;margin:0 auto"></span>
+  </div>
+  <div id="error" style="text-align:center;padding:2rem;background:#fee2e2;color:#c0392b;border-radius:var(--r);margin:1rem 0;display:none"></div>
 </main>
+
 <script src="script.js"></script>
 </body>
 </html>
