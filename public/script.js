@@ -124,3 +124,83 @@ async function init(){
   }
 }
 init();
+// ===== TRIP SHARING FEATURES =====
+
+function getTripDetails() {
+    const t = state.trip;
+
+    const spent = state.expenses.reduce(
+        (sum, e) => sum + e.amt, 0
+    );
+
+    const planned = Object.values(state.plan).reduce(
+        (sum, amount) => sum + amount, 0
+    );
+
+    let details = `
+TRAVEL BUDGET PLANNER
+----------------------
+
+Destination: ${t.dest}
+Days: ${t.days}
+Travelers: ${t.people}
+Total Budget: ${money(t.budget)}
+
+Planned Budget: ${money(planned)}
+Total Spent: ${money(spent)}
+Remaining Budget: ${money(t.budget - spent)}
+
+EXPENSE DETAILS
+----------------
+`;
+
+    state.expenses.forEach(e => {
+        details += `
+${e.cat}: ${e.note} - ${money(e.amt)}
+`;
+    });
+
+    details += `
+----------------------
+Have a wonderful trip!
+`;
+
+    return details;
+}
+
+
+// WhatsApp Sharing
+$("shareWhatsAppBtn").addEventListener("click", () => {
+    const details = getTripDetails();
+
+    const url = "https://wa.me/?text=" +
+        encodeURIComponent(details);
+
+    window.open(url, "_blank");
+});
+
+
+// Email Sharing
+$("shareEmailBtn").addEventListener("click", () => {
+    const details = getTripDetails();
+
+    const subject = encodeURIComponent("My Travel Plan");
+
+    const body = encodeURIComponent(details);
+
+    window.location.href =
+        `mailto:?subject=${subject}&body=${body}`;
+});
+
+
+// Copy Trip Details
+$("copyTripBtn").addEventListener("click", async () => {
+    const details = getTripDetails();
+
+    try {
+        await navigator.clipboard.writeText(details);
+        showMsg("Trip details copied successfully!");
+    } catch (error) {
+        showMsg("Unable to copy. Please check clipboard permissions.");
+    }
+});
