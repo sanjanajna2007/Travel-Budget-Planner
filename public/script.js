@@ -228,7 +228,19 @@ $("addBtn").addEventListener("click", async () => {
   } catch (e) { showError(e.message); renderAll(); }
 });
 
-$("csvBtn").addEventListener("click", () => { window.location.href = "/api/export"; });
+$("csvBtn").addEventListener("click", async () => {
+  try {
+    const response = await fetch("/api/export");
+    if (response.status === 401) return window.location.replace("/login.html");
+    if (!response.ok) throw new Error("Could not export your expenses.");
+    const url = URL.createObjectURL(await response.blob());
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "trip-expenses.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  } catch (e) { showMsg(e.message); }
+});
 
 $("resetBtn").addEventListener("click", async () => {
   if (!confirm("Delete your trip, plan and all expenses?")) return;
