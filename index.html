@@ -1,0 +1,117 @@
+<!DOCTYPE html>hckdshc
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Budget Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="top">
+    <nav class="top-nav" aria-label="Account">
+      <span id="welcome" aria-live="polite"></span>
+      <button id="logoutBtn" type="button" class="nav-logout">Log out</button>
+    </nav>
+    <h1>Travel Budget Planner</h1>
+    <p>Set a budget, plan each category, and log what you actually spend.</p>
+  </header>
+
+  <main>
+    <section class="panel trip">
+      <h2>Your trip</h2>
+      <div class="grid">
+        <label>Destination <input id="dest" placeholder="Goa"></label>
+        <label>Days <input id="days" type="number" min="1" value="5"></label>
+        <label>Travelers <input id="people" type="text" placeholder="Alice, Bob, Charlie"></label>
+        <label>Total budget <input id="budget" type="number" min="0" value="30000"></label>
+        <label>Currency
+          <select id="currency">
+            <option value="₹">₹ INR</option>
+            <option value="$">$ USD</option>
+            <option value="€">€ EUR</option>
+            <option value="£">£ GBP</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="summary">
+      <div class="stat"><span>Budget</span><strong id="sBudget"></strong></div>
+      <div class="stat"><span>Planned</span><strong id="sPlanned"></strong></div>
+      <div class="stat"><span>Spent</span><strong id="sSpent"></strong></div>
+      <div class="stat" id="remainBox"><span>Remaining</span><strong id="sRemain"></strong></div>
+      <div class="stat"><span>Per day</span><strong id="sDay"></strong></div>
+      <div class="stat"><span>Per person</span><strong id="sPerson"></strong></div>
+      <div id="balances" class="stat"
+        style="grid-column:1/-1;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);"></div>
+      <div class="bar">
+        <div id="bar"></div>
+      </div>
+      <p id="msg" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Plan by category</h2>
+      <div id="cats"></div>
+      <canvas id="catChart" width="400" height="150" style="display:block;margin:1rem auto;"></canvas>
+    </section>
+
+    <section class="panel">
+      <h2>Log an expense</h2>
+      <div class="grid">
+        <label>Category <select id="eCat"></select></label>
+        <label>Who paid <select id="ePaidBy"></select></label>
+        <label>Date <input id="eDate" type="date"></label>
+        <label>Search <input id="expSearch" placeholder="Search expenses..."></label>
+        <div id="catFilters" style="margin:.5rem 0;display:flex;gap:.5rem;flex-wrap:wrap"></div>
+        <label>What for <input id="eNote" placeholder="Train tickets"></label>
+        <label>Amount <input id="eAmt" type="number" min="0"></label>
+        <button id="addBtn" type="button">Add expense</button>
+      </div>
+      <ul id="list"></ul>
+      <p class="empty" id="empty">No expenses yet. Add your first one above.</p>
+    </section>
+    <section class="panel">
+      <h2>Share Your Trip</h2>
+
+      <p>Share your travel plans with friends and family.</p>
+
+      <div class="actions">
+        <button id="shareWhatsAppBtn" type="button">
+          Share via WhatsApp
+        </button>
+
+        <button id="shareEmailBtn" type="button">
+          Share via Email
+        </button>
+
+        <button id="copyTripBtn" type="button">
+          Copy Trip Details
+        </button>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="csvBtn" type="button" class="ghost">Download CSV</button>
+      <button id="resetBtn" type="button" class="ghost danger">Reset everything</button>
+    </div>
+
+    <!-- Loading state -->
+    <div id="loading" style="text-align:center;padding:2rem;display:none">
+      <span
+        style="border:2px solid var(--line);border-top:2px solid var(--sea);border-radius:50%;width:30px;height:30px;animation:spin 1s linear infinite;margin:0 auto"></span>
+    </div>
+    <div id="error"
+      style="text-align:center;padding:2rem;background:#fee2e2;color:#c0392b;border-radius:var(--r);margin:1rem 0;display:none">
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
