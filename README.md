@@ -32,16 +32,12 @@ Run the authentication and data-isolation tests with:
 ## API
 | Method | Endpoint | Purpose |
 |---|---|---|
-| POST | /api/auth/register | Create an account |
-| POST | /api/auth/login | Log in and start a session |
-| GET | /api/auth/me | Get the signed-in user's name and email |
-| POST | /api/auth/logout | Revoke the current session |
-| GET | /api/data | Get trip, plan and expenses |
+| GET | /api/data | Get trip, plan and expenses with balances |
 | PUT | /api/trip | Update trip details |
 | PUT | /api/plan | Update planned amount per category |
 | POST | /api/expenses | Add an expense |
+| PUT | /api/expenses/:id | Edit an expense |
 | DELETE | /api/expenses/:id | Delete an expense |
-| DELETE | /api/reset | Clear the signed-in user's planner |
-| GET | /api/export | Download the signed-in user's expenses as CSV |
-
-All planner endpoints require a signed-in account. For production, set `NODE_ENV=production` and serve the app over HTTPS.
+| DELETE | /api/reset | Clear all data |
+| GET | /api/summary | Total spent, remaining, category totals and balances |
+| GET | /api/export | Download expenses as CSV |
