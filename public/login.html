@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12232e">
+<title>Log in | Travel Budget Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+<header class="top auth-top">
+  <a class="brand" href="/login.html">Travel Budget Planner</a>
+  <p>Your next trip, planned with confidence.</p>
+</header>
+<main class="auth-main">
+  <section class="panel auth-card">
+    <h1>Welcome back</h1>
+    <p class="auth-intro">Log in to pick up where your travel plans left off.</p>
+    <form id="authForm" data-mode="login">
+      <label for="email">Email address
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      </label>
+      <label for="password">Password
+        <span class="password-field">
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <button class="password-toggle" type="button" data-toggle-password="password" aria-label="Show password" aria-pressed="false">Show</button>
+        </span>
+      </label>
+      <label class="remember-option">
+        <input id="rememberMe" name="rememberMe" type="checkbox">
+        <span>Remember me on this device</span>
+      </label>
+      <p class="auth-message" id="message" role="alert" aria-live="polite"></p>
+      <button class="auth-submit" type="submit">Log in</button>
+    </form>
+    <p class="auth-switch">New to Travel Budget Planner? <a href="/register.html">Create an account</a></p>
+  </section>
+</main>
+<script src="auth.js"></script>
+</body>
+</html>

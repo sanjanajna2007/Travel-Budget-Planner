@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12232e">
+<title>Create account | Travel Budget Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+<header class="top auth-top">
+  <a class="brand" href="/login.html">Travel Budget Planner</a>
+  <p>Your next trip, planned with confidence.</p>
+</header>
+<main class="auth-main">
+  <section class="panel auth-card">
+    <h1>Create your account</h1>
+    <p class="auth-intro">Keep your trip plans and expenses private to you.</p>
+    <form id="authForm" data-mode="register">
+      <label for="name">Full name
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+      </label>
+      <label for="email">Email address
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      </label>
+      <label for="password">Password
+        <span class="password-field">
+          <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+          <button class="password-toggle" type="button" data-toggle-password="password" aria-label="Show password" aria-pressed="false">Show</button>
+        </span>
+      </label>
+      <p class="password-hint">Use at least 8 characters.</p>
+      <label for="confirmPassword">Confirm password
+        <span class="password-field">
+          <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+          <button class="password-toggle" type="button" data-toggle-password="confirmPassword" aria-label="Show password" aria-pressed="false">Show</button>
+        </span>
+      </label>
+      <p class="auth-message" id="message" role="alert" aria-live="polite"></p>
+      <button class="auth-submit" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="/login.html">Log in</a></p>
+  </section>
+</main>
+<script src="auth.js"></script>
+</body>
+</html>

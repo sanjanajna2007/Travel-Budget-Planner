@@ -106,12 +106,40 @@ $("addBtn").addEventListener("click", async () => {
   } catch (e) { showMsg(e.message); }
 });
 
-$("csvBtn").addEventListener("click", () => { window.location.href = "/api/export"; });
+$("csvBtn").addEventListener("click", async () => {
+  try {
+    const response = await fetch("/api/export");
+    if (response.status === 401) return window.location.replace("/login.html");
+    if (!response.ok) throw new Error("Could not export your expenses.");
+    const url = URL.createObjectURL(await response.blob());
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "trip-expenses.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  } catch (e) { showMsg(e.message); }
+});
 
 $("resetBtn").addEventListener("click", async () => {
   if (!confirm("Delete your trip, plan and all expenses?")) return;
-  await api("/api/reset", "DELETE");
-  await init();
+  try {
+    await api("/api/reset", "DELETE");
+    await init();
+  } catch (e) { showMsg(e.message); }
+});
+
+api("/api/auth/me").then(user => {
+  $("welcome").textContent = `Signed in as ${user.name}`;
+}).catch(e => {
+  if (e.message === "Please log in to continue.") window.location.replace("/login.html");
+  else showMsg(e.message);
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  try {
+    await api("/api/auth/logout", "POST");
+    window.location.replace("/login.html");
+  } catch (e) { showMsg(e.message); }
 });
 
 async function init(){
@@ -119,6 +147,10 @@ async function init(){
     state = await api("/api/data");
     writeTrip(); renderAll();
   } catch (e) {
+    if (e.message === "Please log in to continue.") {
+      window.location.replace("/login.html");
+      return;
+    }
     document.body.insertAdjacentHTML("afterbegin",
       `<p style="padding:1rem;background:#c0392b;color:#fff">Cannot reach the server. Run <code>npm start</code> and open http://localhost:3000</p>`);
   }
